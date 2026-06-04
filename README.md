@@ -135,7 +135,7 @@ dim3 gd1((width  + OUT_TILE_DIM - 1) / OUT_TILE_DIM,
 ## Build & Run
 
 ```bash
-nvcc -O3 -arch=sm_75 -o conv main.cu
+nvcc -o conv main.cu
 ./conv 4096 4096      # height width
 ./conv                # defaults to 16×16
 ```
@@ -160,6 +160,7 @@ All four kernels run in sequence and results are compared against the baseline. 
 
 ## Performance
 <img width="615" height="131" alt="Screenshot 2026-06-04 at 5 10 01 PM" src="https://github.com/user-attachments/assets/73085134-04d7-463b-94b0-cccd63d362fa" />
+
 We can see from Nsight profiling data that the fastest implementation is the 3rd version with tiled halo cells loaded into shared memory. With a speedup of 1.94x over the basic implementation.
 
 ## References
